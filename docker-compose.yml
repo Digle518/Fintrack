@@ -1,0 +1,15 @@
+services:
+  fintrack:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      FTRACK_TOKEN: ${FTRACK_TOKEN}
+      FTRACK_DB_PATH: /data/fintrack.db
+      FTRACK_STATIC_DIR: /app/static
+    volumes:
+      - fintrack_data:/data
+    ports:
+      - "8000:8000"
+volumes:
+  fintrack_data:
